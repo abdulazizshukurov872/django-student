@@ -1,0 +1,60 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Talaba: {{ student.name }}{% endblock %}
+
+{% block content %}
+<div style="padding: 20px; font-family: sans-serif;">
+    
+    <!-- Orqaga qaytish tugmasi -->
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'students' %}" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; background-color: #f8f9fa; color: #333; padding: 10px 20px; border-radius: 8px; border: 1px solid #ddd; font-weight: 500; transition: 0.3s;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+            </svg>
+            Ro'yxatga qaytish
+        </a>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 30px;">
+
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        
+        <!-- Talaba rasmi -->
+        <div style="flex-shrink: 0;">
+            {% if student.picture %}
+                <img src="{{ student.picture.url }}" alt="{{ student.name }}" style="width: 250px; height: 300px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+            {% else %}
+                <div style="width: 250px; height: 300px; background-color: #e9ecef; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #6c757d;">
+                    Rasm mavjud emas
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Talaba ma'lumotlari -->
+        <div style="flex: 1; min-width: 300px;">
+            <h1 style="margin: 0 0 10px 0; color: #2d3436; font-size: 2.5rem;">{{ student.name }} {{ student.surename }}</h1>
+            
+            <div style="margin-bottom: 20px;">
+                {% if student.age > 15 %}
+                    <span style="background-color: #e3f2fd; color: #0d47a1; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; text-transform: uppercase;">Kattalar guruhi</span>
+                {% else %}
+                    <span style="background-color: #fff3e0; color: #e65100; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; text-transform: uppercase;">Yoshlar guruhi</span>
+                {% endif %}
+            </div>
+
+            <div style="font-size: 1.1rem; line-height: 1.8; color: #636e72;">
+                <p style="margin: 5px 0;"><strong>📧 Email:</strong> {{ student.email }}</p>
+                <p style="margin: 5px 0;"><strong>🎂 Yoshi:</strong> {{ student.age }} yosh</p>
+                
+                {% if student.bio %}
+                    <div style="margin-top: 20px; padding: 15px; background-color: #fcfcfc; border-left: 4px solid #00b894; border-radius: 4px;">
+                        <strong style="display: block; margin-bottom: 5px; color: #2d3436;">Biografiya:</strong>
+                        {{ student.bio }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

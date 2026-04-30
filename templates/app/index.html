@@ -1,0 +1,45 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<h2>📚 Students List</h2>
+
+<a href="{% url 'create' %}">➕ Add Student</a>
+<hr>
+
+<ul>
+    {% for user in odamlar %}
+        <li>
+            {% if user.picture %}
+                <img src="{{ user.picture.url }}" width="100" style="border-radius:10px;"><br>
+            {% else %}
+                <p>📷 No photo</p>
+            {% endif %}
+
+            <!-- BU YERDA 'student' EMAS, 'update' ISHLATILDI -->
+            😎 <b>{{ user.name }} {{ user.surename }}</b><br>
+
+            🎂 Age: {{ user.age }}<br>
+            📧 Email: <span class="email">{{ user.email }}</span><br>
+
+            {% if user.bio %}
+                📝 Bio: {{ user.bio }}<br>
+            {% endif %}
+
+            {% if user.age > 15 %}
+                <mark>🔥 Age: {{ user.age }} — Adult</mark>
+            {% else %}
+                <mark>🍼 Age: {{ user.age }} — Junior</mark>
+            {% endif %}
+
+            <br><br>
+            <!-- AMALLAR UCHUN TUGMALAR -->
+            <a href="{% url 'update' user.slug %}">Tahrirlash</a> | 
+            <a href="{% url 'delete' user.slug %}" style="color: red;">O'chirish</a>
+            <hr>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

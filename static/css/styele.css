@@ -1,0 +1,27 @@
+body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        mark {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 5px;
+        }
+
+        .email {
+            color: gray;
+        }
+        img { margin-top: 10px; border-radius: 10px; object-fit: cover; }

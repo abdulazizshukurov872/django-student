@@ -1,0 +1,17 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div>
+    <h2>Tahrirlash</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ student.name }}">
+        <input type="text" name="surename" value="{{ student.surename }}">
+        <input type="number" name="age" value="{{ student.age }}">
+        <input type="email" name="email" value="{{ student.email }}">
+        <textarea name="bio">{{ student.bio }}</textarea>
+        <input type="file" name="picture">
+        <button type="submit">Saqlash</button>
+    </form>
+</div>
+{% endblock %}
